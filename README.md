@@ -1,32 +1,24 @@
-# React + TypeScript + Vite
+# Mini-boutique React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Application web d'une mini-boutique développée avec React et TypeScript permettant de parcourir un catalogue de produits, de filtrer par recherche ou catégorie et de gérer un panier d'achat.
 
-Currently, two official plugins are available:
+## Installation et lancement
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Comparaison entre l'atelier 1 (DOM) et l'atelier 2 (React)
+
+### 1. Combien de fois écriviez-vous `afficherPanier()` ou `afficherCatalogue()` dans l'atelier 1 ? Et dans l'atelier 2 ?
+- **Dans l'atelier 1 (DOM) :** Il fallait les appeler manuellement **à chaque action** (au chargement initial, après un ajout, après un retrait, après un changement de quantité, après un vidage du panier, et à chaque saisie dans la recherche ou changement de catégorie/tri — soit près d'une dizaine d'appels manuels).
+- **Dans l'atelier 2 (React) :** **0 fois**. Ces fonctions n'existent plus : dès que l'on met à jour un état avec `setPanier`, `setRecherche` ou `setCategorie`, React déclenche automatiquement le réaffichage des composants concernés.
+
+### 2. Quels fichiers sont identiques dans les deux ateliers ? Pourquoi ?
+- Les fichiers **`types.ts`**, **`catalogue.ts`**, **`outils.ts`** et **`panier.ts`** sont identiques (ou réutilisés directement sans modification).
+- **Pourquoi :** Parce qu'ils ne contiennent aucune manipulation du DOM (`document.querySelector`, `createElement`, etc.). Ils gèrent uniquement les structures de données, le catalogue et la logique métier pure en TypeScript, ce qui les rend totalement indépendants de la bibliothèque d'affichage.
+
+### 3. Citez un avantage de React que vous avez ressenti, et une difficulté.
+- **Avantage :** L'écriture déclarative en TSX et la mise à jour automatique de l'interface dès qu'un état (`useState`) change, ce qui évite les oublis de rafraîchissement et rend le code découpé en composants beaucoup plus lisible et facile à maintenir.
+- **Difficulté :** Comprendre comment faire circuler les données et les actions entre composants parents et enfants via les `props` (remonter l'état dans le parent commun `App` et passer les fonctions `onAjouter`, `onRetirer`, `onRechercheChange`).
